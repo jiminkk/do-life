@@ -29,6 +29,7 @@ export async function addLifeEvent(data: {
   startDate: string
   endDate?: string
   section?: string
+  order?: number
 }): Promise<{ id: string }> {
   const { ctx } = requestInfo
   if (!ctx.isAuthenticated || !ctx.did) throw new Error("AuthRequired")
@@ -50,6 +51,7 @@ export async function addLifeEvent(data: {
       startDate: data.startDate,
       endDate: data.endDate,
       section: data.section,
+      order: data.order,
     },
   })
   return { id: rkey }
@@ -62,6 +64,7 @@ export async function updateLifeEvent(data: {
   startDate: string
   endDate?: string
   section?: string
+  order?: number
 }): Promise<void> {
   const { ctx } = requestInfo
   if (!ctx.isAuthenticated || !ctx.did) throw new Error("AuthRequired")
@@ -79,6 +82,7 @@ export async function updateLifeEvent(data: {
       startDate: data.startDate,
       endDate: data.endDate,
       section: data.section,
+      order: data.order,
     },
   })
 }
@@ -135,23 +139,27 @@ export async function loadProfile(
         .catch(() => null),
     ])
     const bio = (profileResp?.data.value as { bio?: string } | null)?.bio ?? ""
-    const lifeEvents = (eventsResp?.data.records ?? []).map((r) => {
-      const v = r.value as {
-        title: string
-        description?: string
-        startDate: string
-        endDate?: string
-        section?: string
-      }
-      return {
-        id: r.uri.split("/").pop()!,
-        title: v.title,
-        description: v.description,
-        startDate: v.startDate,
-        endDate: v.endDate,
-        section: v.section,
-      }
-    })
+    const lifeEvents = (eventsResp?.data.records ?? [])
+      .map((r) => {
+        const v = r.value as {
+          title: string
+          description?: string
+          startDate: string
+          endDate?: string
+          section?: string
+          order?: number
+        }
+        return {
+          id: r.uri.split("/").pop()!,
+          title: v.title,
+          description: v.description,
+          startDate: v.startDate,
+          endDate: v.endDate,
+          section: v.section,
+          order: v.order,
+        }
+      })
+      .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
     return { handle: username, bio, lifeEvents }
   } catch {
     return null

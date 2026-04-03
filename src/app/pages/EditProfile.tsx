@@ -189,7 +189,8 @@ export const EditProfile = ({
     setRemovedIds([])
 
     const savedEvents: LifeEvent[] = []
-    for (const event of updatedEvents) {
+    for (let idx = 0; idx < updatedEvents.length; idx++) {
+      const event = updatedEvents[idx]
       if (event.id) {
         await updateLifeEvent({
           id: event.id,
@@ -198,6 +199,7 @@ export const EditProfile = ({
           startDate: event.startDate,
           endDate: event.endDate,
           section: undefined,
+          order: idx,
         })
         savedEvents.push(event)
       } else {
@@ -206,6 +208,7 @@ export const EditProfile = ({
           description: event.description,
           startDate: event.startDate,
           endDate: event.endDate,
+          order: idx,
         })
         savedEvents.push({ ...event, id })
       }

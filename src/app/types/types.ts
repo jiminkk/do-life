@@ -5,6 +5,7 @@ export interface LifeEventRecord {
   startDate: string
   endDate?: string
   section?: string
+  order?: number
 }
 
 export interface ProfileData {
