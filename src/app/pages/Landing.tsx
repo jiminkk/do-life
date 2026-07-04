@@ -1,25 +1,25 @@
 const exampleProfile = {
-  username: "june.bsky.social",
-  bio: "Collecting small moments. Currently in Seoul.",
+  username: "jane.doe",
+  bio: "music lover, aesthete, and problem solver",
   events: [
     {
-      title: "Moved to Seoul",
-      description: "New city, new chapter. Learning to slow down.",
+      title: "moved to London",
+      description: "new city, new chapter",
       dates: "Mar 2025 – present",
     },
     {
-      title: "Ran my first marathon",
-      description: "4:12:36. Never again. (Probably again.)",
-      dates: "Oct 2024",
+      title: "ran my first marathon!",
+      description: "amazing route in Edinburgh",
+      dates: "May 2024",
     },
     {
-      title: "Software engineer at a small startup",
-      description: "Building tools for independent writers.",
+      title: "engineering at a small startup",
+      description: "tools for independent writers",
       dates: "Jun 2022 – Feb 2025",
     },
     {
-      title: "Studied design in college",
-      description: "Fell in love with typography and quiet interfaces.",
+      title: "design in college",
+      description: "typography and quiet interfaces",
       dates: "Sep 2018 – May 2022",
     },
   ],
@@ -90,11 +90,11 @@ export const LandingPage = () => {
         {/* Hero */}
         <section className="mx-auto max-w-2xl px-6 pt-20 pb-16 text-center sm:pt-28">
           <h1 className="text-3xl font-semibold tracking-tight text-stone-800 sm:text-4xl">
-            Your life, on a single page.
+            lifepo.st
           </h1>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-stone-500 sm:text-base">
-            A quiet timeline of the moments that matter — owned by you, built
-            on your Bluesky identity.
+            A quiet timeline of the moments that matter — owned by you, built on
+            your Bluesky identity.
           </p>
           <div className="mt-8 flex items-center justify-center gap-4">
             <a
@@ -155,7 +155,7 @@ export const LandingPage = () => {
 
             <div className="flex flex-col gap-3">
               <h2 className="text-lg font-semibold text-stone-800">
-                Yours, for real
+                Data Ownership
               </h2>
               <p className="text-sm leading-relaxed text-stone-500">
                 {/* TODO: fill in */}

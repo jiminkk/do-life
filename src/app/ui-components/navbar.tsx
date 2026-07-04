@@ -7,7 +7,7 @@ export const Navbar = ({ username }: { username?: string }) => {
 
   return (
     <header className="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
-      <a href="/login" className="text-sm font-semibold text-stone-800">
+      <a href="/" className="text-sm font-semibold text-stone-800">
         lifepo.st
       </a>
 
