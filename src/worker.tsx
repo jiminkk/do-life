@@ -5,6 +5,7 @@ import { Document } from "@/app/Document"
 import { setCommonHeaders } from "@/app/headers"
 import { About } from "@/app/pages/About"
 import { DashboardPage } from "@/app/pages/Home"
+import { LandingPage } from "@/app/pages/Landing"
 import { LoginPage } from "@/app/pages/Login"
 import { Profile } from "@/app/pages/Profile"
 import { EditProfile } from "@/app/pages/EditProfile"
@@ -48,7 +49,13 @@ export default defineApp([
       const error = new URL(request.url).searchParams.get("error")
       return <LoginPage error={error} />
     }),
-    route("/", ({ ctx }) => <DashboardPage username={ctx.username ?? ""} />),
+    route("/", ({ ctx }) =>
+      ctx.isAuthenticated ? (
+        <DashboardPage username={ctx.username ?? ""} />
+      ) : (
+        <LandingPage />
+      ),
+    ),
     route("/about", About),
     route("/edit-profile", async ({ ctx }) => {
       const username = ctx.username

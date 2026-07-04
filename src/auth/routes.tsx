@@ -9,6 +9,8 @@ export const loadSession =
   (): RouteMiddleware =>
   async ({ request, ctx }) => {
     if (import.meta.env.VITE_IS_DEV_SERVER) {
+      // Add ?anon to any URL to preview the signed-out experience in dev
+      if (new URL(request.url).searchParams.has("anon")) return
       ctx.isAuthenticated = true
       ctx.did = "did:plc:dev"
       ctx.username = "dev.bsky.social"
@@ -24,8 +26,9 @@ export const loadSession =
 
 export const requireAuth: RouteMiddleware = ({ ctx, request }) => {
   const { pathname } = new URL(request.url)
-  // Only the dashboard requires authentication; profile pages are public
-  const privatePaths = ["/", "/edit-profile"]
+  // Only profile editing requires authentication; "/" shows the landing
+  // page for signed-out visitors and the dashboard for signed-in users
+  const privatePaths = ["/edit-profile"]
   if (!ctx.isAuthenticated && privatePaths.includes(pathname)) {
     return new Response(null, { status: 302, headers: { Location: "/login" } })
   }
