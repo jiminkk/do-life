@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import { useState } from "react";
 
 export const Navbar = ({ username }: { username?: string }) => {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
@@ -35,7 +35,10 @@ export const Navbar = ({ username }: { username?: string }) => {
 
           {open && (
             <>
-              <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
+              <div
+                className="fixed inset-0 z-10"
+                onClick={() => setOpen(false)}
+              />
               <div className="absolute right-0 top-full mt-1.5 w-40 bg-white border border-stone-200 rounded-lg shadow-md py-1 z-20">
                 <a
                   href="/edit-profile"
@@ -63,5 +66,5 @@ export const Navbar = ({ username }: { username?: string }) => {
         </div>
       )}
     </header>
-  )
-}
+  );
+};

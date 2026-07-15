@@ -21,7 +21,7 @@
       "binding": "DB",
       "database_name": "lifepost",
       "database_id": "12322afc-0d5c-4ae6-abd1-15d3b9e43bf9",
-      "remote": true,
+      "remote": false,
     },
   ],
   // KV Namespaces — replace placeholder IDs after running `wrangler kv namespace create <NAME>`
@@ -29,22 +29,22 @@
     {
       "binding": "DID_CACHE",
       "id": "d79ee673fe124a09b295aeecb427c2eb",
-      "remote": true,
+      "remote": false,
     },
     {
       "binding": "HANDLE_CACHE",
       "id": "f2ef5b0c21094c3582dc837c5dd7dc16",
-      "remote": true,
+      "remote": false,
     },
     {
       "binding": "OAUTH_STATE_STORE",
       "id": "4ad9cfcdb73f41e8a833b530ec656d30",
-      "remote": true,
+      "remote": false,
     },
     {
       "binding": "OAUTH_SESSION_STORE",
       "id": "db69a9eec5734159866620ea15a31a47",
-      "remote": true,
+      "remote": false,
     },
   ],
   // Environment variables
